@@ -99,7 +99,7 @@ jobs:
           uv run --no-sync --no-sources bash ./bin/test_plugins.sh --no-coverage
 
   docker_tests:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
 
     steps:
       - uses: actions/checkout@v4
