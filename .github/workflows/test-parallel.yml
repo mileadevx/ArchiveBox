@@ -15,7 +15,7 @@ env:
 jobs:
   discover-tests:
     name: Discover test files
-    runs-on: ubuntu-22.04
+    runs-on: [self-hosted, linux, x64]
     outputs:
       test-files: ${{ steps.set-matrix.outputs.test-files }}
 
@@ -54,7 +54,7 @@ jobs:
 
   run-tests:
     name: ${{ matrix.test.name }}
-    runs-on: ubuntu-22.04
+    runs-on: [self-hosted, linux, x64]
     needs: discover-tests
     env:
       PYTHONPATH: ${{ github.workspace }}/abx-pkg:${{ github.workspace }}/abx-plugins:${{ github.workspace }}/abx-dl
@@ -121,7 +121,7 @@ jobs:
 
   plugin-tests:
     name: Plugin tests
-    runs-on: ubuntu-22.04
+    runs-on: [self-hosted, linux, x64]
     env:
       PYTHONPATH: ${{ github.workspace }}/abx-pkg:${{ github.workspace }}/abx-plugins:${{ github.workspace }}/abx-dl
 
