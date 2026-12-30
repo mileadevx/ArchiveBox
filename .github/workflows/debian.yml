@@ -74,7 +74,7 @@ jobs:
             runner: ubuntu-24.04
           - arch: arm64
             runner: ubuntu-24.04-arm
-    runs-on: ${{ matrix.runner == 'ubuntu-24.04' && vars.CI_LINUX_RUNNER || matrix.runner == 'ubuntu-24.04-arm' && vars.CI_LINUX_RUNNER && 'blacksmith-4vcpu-ubuntu-2404-arm' || matrix.runner }}
+    runs-on: ${{ matrix.runner == 'ubuntu-24.04' && vars.CI_LINUX_RUNNER || matrix.runner == 'ubuntu-24.04-arm' && vars.CI_LINUX_RUNNER_ARM || matrix.runner }}
 
     steps:
       - uses: actions/checkout@v4

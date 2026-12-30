@@ -15,7 +15,7 @@ env:
 jobs:
   discover-tests:
     name: Discover test files
-    runs-on: ${{ vars.CI_LINUX_RUNNER && 'blacksmith-4vcpu-ubuntu-2204' || 'ubuntu-22.04' }}
+    runs-on: ${{ vars.CI_LINUX_RUNNER_2204 || 'ubuntu-22.04' }}
     outputs:
       test-files: ${{ steps.set-matrix.outputs.test-files }}
 
@@ -54,7 +54,7 @@ jobs:
 
   run-tests:
     name: ${{ matrix.test.name }}
-    runs-on: ${{ vars.CI_LINUX_RUNNER && 'blacksmith-4vcpu-ubuntu-2204' || 'ubuntu-22.04' }}
+    runs-on: ${{ vars.CI_LINUX_RUNNER_2204 || 'ubuntu-22.04' }}
     needs: discover-tests
     env:
       PYTHONPATH: ${{ github.workspace }}/abx-pkg:${{ github.workspace }}/abx-plugins:${{ github.workspace }}/abx-dl
@@ -121,7 +121,7 @@ jobs:
 
   plugin-tests:
     name: Plugin tests
-    runs-on: ${{ vars.CI_LINUX_RUNNER && 'blacksmith-4vcpu-ubuntu-2204' || 'ubuntu-22.04' }}
+    runs-on: ${{ vars.CI_LINUX_RUNNER_2204 || 'ubuntu-22.04' }}
     env:
       PYTHONPATH: ${{ github.workspace }}/abx-pkg:${{ github.workspace }}/abx-plugins:${{ github.workspace }}/abx-dl
 
