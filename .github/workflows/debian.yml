@@ -18,7 +18,7 @@ permissions:
 
 jobs:
   build:
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-24.04' }}
     strategy:
       matrix:
         arch: [amd64, arm64]
@@ -71,10 +71,10 @@ jobs:
       matrix:
         include:
           - arch: amd64
-            runner: self-hosted
+            runner: ubuntu-24.04
           - arch: arm64
             runner: ubuntu-24.04-arm
-    runs-on: ${{ matrix.runner }}
+    runs-on: ${{ matrix.runner == 'ubuntu-24.04' && vars.CI_LINUX_RUNNER || matrix.runner == 'ubuntu-24.04-arm' && vars.CI_LINUX_RUNNER && 'blacksmith-4vcpu-ubuntu-2404-arm' || matrix.runner }}
 
     steps:
       - uses: actions/checkout@v4
@@ -166,7 +166,7 @@ jobs:
   release:
     if: github.event_name == 'release' || github.event_name == 'workflow_call'
     needs: [build, test]
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-24.04' }}
     permissions:
       contents: write
 

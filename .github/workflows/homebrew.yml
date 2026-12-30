@@ -21,8 +21,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-latest, self-hosted]
-    runs-on: ${{ matrix.os }}
+        os: [macos-latest, ubuntu-24.04]
+    runs-on: ${{ matrix.os == 'ubuntu-24.04' && vars.CI_LINUX_RUNNER || matrix.os }}
 
     steps:
       - uses: actions/checkout@v4
